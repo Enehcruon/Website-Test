@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Site JavaScript Web</title>
+  <style>
+    /* --- Général --- */
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin:0; padding:0; background-color: #f4f4f9; color: #333;}
+    h1, h2 { text-align: center; }
+    h2 { margin-top: 20px; }
+    a { text-decoration: none; color: #333; }
+    a:hover { color: #007BFF; }
+    button { padding: 5px 10px; margin: 5px; cursor: pointer; border: none; background-color: #007BFF; color: #fff; border-radius: 4px; }
+    button:hover { background-color: #0056b3; }
+
+    /* --- Navigation --- */
+    nav { background-color: #333; padding: 10px; position: sticky; top: 0; z-index: 100;}
+    nav ul { list-style: none; display: flex; justify-content: center; margin: 0; padding: 0; }
+    nav li { margin: 0 15px; }
+    nav a { color: #fff; font-weight: bold; }
+
+    /* --- Sections --- */
+    section { max-width: 900px; margin: 20px auto; padding: 20px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
+    .exercise-header { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .exercise-content { display: none; margin-top: 15px; }
+
+    /* --- Galerie --- */
+    .miniature { width: 100px; cursor: pointer; margin: 5px; border: 2px solid #ccc; border-radius: 4px;}
+    .miniature:hover { border-color: #007BFF; }
+    #imagePrincipale { width: 100%; max-width: 400px; display: block; margin: 10px auto; }
+
+    /* --- Notes --- */
+    .note { border: 1px solid #ccc; padding: 10px; margin: 5px 0; border-radius: 5px; background-color: #f9f9f9; display: flex; justify-content: space-between; align-items: center;}
+    input[type="text"], input[type="email"], input[type="password"] { padding: 5px; width: 100%; margin: 5px 0; border-radius: 4px; border: 1px solid #ccc; }
+    form { display: flex; flex-direction: column; }
+
+    /* --- Footer --- */
+    footer { text-align: center; margin: 30px 0; color: #777; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="#ex1">Exercice 1</a></li>
+      <li><a href="#ex2">Exercice 2</a></li>
+      <li><a href="#ex3">Exercice 3</a></li>
+      <li><a href="#ex4">Exercice 4</a></li>
+      <li><a href="#ex5">Exercice 5</a></li>
+    </ul>
+  </nav>
+
+  <h1>Mini Site JavaScript Web</h1>
+  <p style="text-align:center;">Cliquez sur le titre de chaque exercice pour dérouler son contenu</p>
+
+  <!-- Exercice 1 -->
+  <section id="ex1">
+    <div class="exercise-header">
+      <h2>Exercice 1 : Changer la couleur du fond</h2>
+      <span>▼</span>
+    </div>
+    <div class="exercise-content">
+      <button id="changerCouleur">Changer couleur</button>
+    </div>
+  </section>
+
+  <!-- Exercice 2 -->
+  <section id="ex2">
+    <div class="exercise-header">
+      <h2>Exercice 2 : Formulaire avec validation</h2>
+      <span>▼</span>
+    </div>
+    <div class="exercise-content">
+      <form id="formulaire">
+        <label>Nom : <input type="text" id="nom"></label>
+        <label>Email : <input type="email" id="email"></label>
+        <label>Mot de passe : <input type="password" id="motdepasse"></label>
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Exercice 3 -->
+  <section id="ex3">
+    <div class="exercise-header">
+      <h2>Exercice 3 : Galerie d’images</h2>
+      <span>▼</span>
+    </div>
+    <div class="exercise-content">
+      <img id="imagePrincipale" src="https://via.placeholder.com/400" alt="Principale">
+      <div>
+        <img class="miniature" src="https://via.placeholder.com/100/ff0000" alt="Rouge">
+        <img class="miniature" src="https://via.placeholder.com/100/00ff00" alt="Vert">
+        <img class="miniature" src="https://via.placeholder.com/100/0000ff" alt="Bleu">
+      </div>
+    </div>
+  </section>
+
+  <!-- Exercice 4 -->
+  <section id="ex4">
+    <div class="exercise-header">
+      <h2>Exercice 4 : Compteur cliquable</h2>
+      <span>▼</span>
+    </div>
+    <div class="exercise-content">
+      <p>Compteur : <span id="compteur">0</span></p>
+      <button id="plus">+</button>
+      <button id="moins">-</button>
+    </div>
+  </section>
+
+  <!-- Exercice 5 -->
+  <section id="ex5">
+    <div class="exercise-header">
+      <h2>Exercice 5 : Mini application de notes</h2>
+      <span>▼</span>
+    </div>
+    <div class="exercise-content">
+      <form id="formNote">
+        <label>Titre : <input type="text" id="titre"></label>
+        <label>Description : <input type="text" id="description"></label>
+        <button type="submit">Ajouter</button>
+      </form>
+      <div id="notesContainer"></div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Mini Site JS Web | Tous droits réservés
+  </footer>
+
+  <script>
+    // --- Sections déroulables ---
+    document.querySelectorAll('.exercise-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+        header.querySelector('span').textContent = content.style.display === 'block' ? '▲' : '▼';
+      });
+    });
+
+    // --- Exercice 1 ---
+    const boutonCouleur = document.getElementById("changerCouleur");
+    boutonCouleur.addEventListener("click", () => {
+      document.body.style.backgroundColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+    });
+
+    // --- Exercice 2 ---
+    const formulaire = document.getElementById("formulaire");
+    const nom = document.getElementById("nom");
+    const email = document.getElementById("email");
+    const motdepasse = document.getElementById("motdepasse");
+
+    formulaire.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if(nom.value === "" || !email.value.includes("@") || motdepasse.value.length < 6){
+        alert("Formulaire invalide !");
+      } else {
+        alert("Formulaire soumis avec succès !");
+      }
+    });
+
+    // --- Exercice 3 ---
+    const miniatures = document.querySelectorAll(".miniature");
+    const imagePrincipale = document.getElementById("imagePrincipale");
+
+    miniatures.forEach(img => {
+      img.addEventListener("click", () => {
+        imagePrincipale.src = img.src;
+      });
+    });
+
+    // --- Exercice 4 ---
+    let compteur = 0;
+    const affichage = document.getElementById("compteur");
+    document.getElementById("plus").addEventListener("click", () => {
+      compteur++;
+      affichage.textContent = compteur;
+    });
+    document.getElementById("moins").addEventListener("click", () => {
+      compteur--;
+      affichage.textContent = compteur;
+    });
+
+    // --- Exercice 5 ---
+    const formNote = document.getElementById("formNote");
+    const titreInput = document.getElementById("titre");
+    const descriptionInput = document.getElementById("description");
+
+    function afficherNotes() {
+      const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+      const container = document.getElementById("notesContainer");
+      container.innerHTML = "";
+      notes.forEach((note, index) => {
+        const div = document.createElement("div");
+        div.className = "note";
+        div.innerHTML = `<h3>${note.titre}</h3><p>${note.description}</p>
+                         <button onclick="supprimerNote(${index})">Supprimer</button>`;
+        container.appendChild(div);
+      });
+    }
+
+    function ajouterNote(titre, description){
+      const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+      notes.push({titre, description});
+      localStorage.setItem("notes", JSON.stringify(notes));
+      afficherNotes();
+    }
+
+    function supprimerNote(index){
+      const notes = JSON.parse(localStorage.getItem("notes"));
+      notes.splice(index,1);
+      localStorage.setItem("notes", JSON.stringify(notes));
+      afficherNotes();
+    }
+
+    formNote.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if(titreInput.value && descriptionInput.value){
+        ajouterNote(titreInput.value, descriptionInput.value);
+        titreInput.value = "";
+        descriptionInput.value = "";
+      } else {
+        alert("Veuillez remplir tous les champs !");
+      }
+    });
+
+    afficherNotes();
+  </script>
+</body>
+</html>
